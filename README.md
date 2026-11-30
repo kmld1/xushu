@@ -342,3 +342,9 @@ D:\MyProject\xushu\
 - [UI 审计](docs/design/UI_AUDIT.md)
 - [Phase 3.5 UI 重设计报告](docs/design/UI_REDESIGN_PHASE_3_5.md)
 - [Phase 3.6 窗口一体化报告](docs/design/UI_REDESIGN_PHASE_3_6.md)
+
+## 许可证
+
+序枢 XUSHU 采用 [MIT License](LICENSE)。
+
+Copyright (c) 2026 kmld
