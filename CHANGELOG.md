@@ -1,6 +1,8 @@
 # 版本记录
 
-## 1.0.0 候选
+## 1.0.0 · 2026-11-29
+
+Windows x64 与 macOS ARM64 已正式发行。当前维护源码的 MIT 许可证在冻结 Tag 之后加入仓库。历史签名和许可证说明见 [v1.0.0 发行记录](https://github.com/kmld1/xushu/releases/tag/v1.0.0)。
 
 - 将 `url` 更新至 2.5.9，修复 URL 源计算可能导致进程终止的问题。 [RustSec RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html)
 - 将 `cookie` 更新至 0.18.3，修复受影响应用中加密 Cookie 随机数可能重复的问题。 [RustSec RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594.html)
