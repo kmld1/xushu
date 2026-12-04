@@ -77,10 +77,14 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $directory = New-Item -ItemType Directory -Path (Join-Path $env:GITHUB_WORKSPACE ".test-temp-$([guid]::NewGuid())")
+          $workspaceParent = Split-Path -Parent $env:GITHUB_WORKSPACE
+          $directory = New-Item -ItemType Directory -Path (Join-Path $workspaceParent "xushu-test-$([guid]::NewGuid())")
           for ($parent = $directory; $parent; $parent = $parent.Parent) {
             if ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint) {
               throw "Unexpected reparse point in test directory: $($parent.FullName)"
+            }
+            if (Test-Path -LiteralPath (Join-Path $parent.FullName '.git')) {
+              throw "Test fixtures must be outside Git repositories: $($parent.FullName)"
             }
           }
           $env:TEMP = $directory.FullName
