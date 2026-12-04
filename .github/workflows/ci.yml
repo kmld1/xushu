@@ -73,7 +73,21 @@ jobs:
       - run: pnpm sidecar:prepare
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
-      - run: cargo test --locked --workspace --all-targets
+      - name: Test Rust with a local Windows fixture directory
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $directory = New-Item -ItemType Directory -Path (Join-Path $env:GITHUB_WORKSPACE ".test-temp-$([guid]::NewGuid())")
+          for ($parent = $directory; $parent; $parent = $parent.Parent) {
+            if ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+              throw "Unexpected reparse point in test directory: $($parent.FullName)"
+            }
+          }
+          $env:TEMP = $directory.FullName
+          $env:TMP = $directory.FullName
+          cargo test --locked --workspace --all-targets
+      - if: runner.os != 'Windows'
+        run: cargo test --locked --workspace --all-targets
       - run: pnpm ${{ matrix.release }}
 
   dependencies:
